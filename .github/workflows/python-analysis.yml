@@ -25,3 +25,10 @@ jobs:
         run: python analysis.py --orders Orders.csv --details Details.csv --output-dir outputs
       - name: Run explainable machine learning analysis
         run: python ml_analysis.py --orders Orders.csv --details Details.csv --output-dir ml_outputs
+      - name: Upload analysis outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: analytics-and-ml-outputs
+          path: |
+            outputs/
+            ml_outputs/
