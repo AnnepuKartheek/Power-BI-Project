@@ -1,9 +1,10 @@
-"""Reproducible EDA for the e-commerce sales project.
+"""Reproducible exploratory data analysis for the e-commerce sales project.
 
 Run from this folder:
     python analysis.py --orders Orders.csv --details Details.csv --output-dir outputs
 
-The script does not assume a currency because the source data does not specify one.
+The source data does not specify a currency, so monetary values are reported
+in dataset units. The script validates inputs before producing summaries.
 """
 from __future__ import annotations
 
@@ -11,6 +12,7 @@ import argparse
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 
@@ -19,6 +21,17 @@ DETAIL_COLUMNS = {
     "Order ID", "Amount", "Profit", "Quantity",
     "Category", "Sub-Category", "PaymentMode",
 }
+NUMERIC_COLUMNS = ["Amount", "Profit", "Quantity"]
+ORDER_TEXT_COLUMNS = ["Order ID", "CustomerName", "State", "City"]
+DETAIL_TEXT_COLUMNS = ["Order ID", "Category", "Sub-Category", "PaymentMode"]
+
+
+def _clean_text_columns(frame: pd.DataFrame, columns: list[str], label: str) -> None:
+    """Trim text fields and reject missing or blank required values."""
+    for column in columns:
+        frame[column] = frame[column].astype("string").str.strip()
+        if frame[column].isna().any() or frame[column].eq("").any():
+            raise ValueError(f"{label}.{column} contains missing or blank values.")
 
 
 def load_data(orders_path: Path, details_path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -33,23 +46,30 @@ def load_data(orders_path: Path, details_path: Path) -> tuple[pd.DataFrame, pd.D
             f"Details: {sorted(missing_details)}"
         )
 
-    orders["Order ID"] = orders["Order ID"].astype(str).str.strip()
-    details["Order ID"] = details["Order ID"].astype(str).str.strip()
+    _clean_text_columns(orders, ORDER_TEXT_COLUMNS, "Orders")
+    _clean_text_columns(details, DETAIL_TEXT_COLUMNS, "Details")
+
     orders["Order Date"] = pd.to_datetime(
         orders["Order Date"], format="%d-%m-%Y", errors="coerce"
     )
+    if orders["Order Date"].isna().any():
+        raise ValueError("Some order dates are missing or could not be parsed.")
 
-    for column in ["Amount", "Profit", "Quantity"]:
+    for column in NUMERIC_COLUMNS:
         details[column] = pd.to_numeric(details[column], errors="coerce")
+
+    if details[NUMERIC_COLUMNS].isna().any().any():
+        raise ValueError("Amount, Profit or Quantity contains missing/non-numeric values.")
+    if not np.isfinite(details[NUMERIC_COLUMNS].to_numpy(dtype=float)).all():
+        raise ValueError("Amount, Profit or Quantity contains a non-finite value.")
+    if (details["Quantity"] <= 0).any():
+        raise ValueError("Quantity must be greater than zero.")
 
     if orders["Order ID"].duplicated().any():
         raise ValueError("Orders.csv contains duplicate Order ID values.")
-    if orders["Order Date"].isna().any():
-        raise ValueError("Some order dates could not be parsed.")
-    if details[["Amount", "Profit", "Quantity"]].isna().any().any():
-        raise ValueError("Amount, Profit or Quantity contains missing/non-numeric values.")
 
-    orphan_ids = set(details["Order ID"]) - set(orders["Order ID"])
+    order_ids = set(orders["Order ID"])
+    orphan_ids = set(details["Order ID"]) - order_ids
     if orphan_ids:
         raise ValueError(f"Details.csv contains {len(orphan_ids)} unmatched Order IDs.")
 
@@ -58,7 +78,9 @@ def load_data(orders_path: Path, details_path: Path) -> tuple[pd.DataFrame, pd.D
 
 def save_analysis(orders: pd.DataFrame, details: pd.DataFrame, output_dir: Path) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
-    merged = details.merge(orders, on="Order ID", how="left", validate="many_to_one")
+    merged = details.merge(
+        orders, on="Order ID", how="left", validate="many_to_one"
+    )
 
     total_sales = details["Amount"].sum()
     total_profit = details["Profit"].sum()
@@ -85,6 +107,20 @@ def save_analysis(orders: pd.DataFrame, details: pd.DataFrame, output_dir: Path)
     )
     category.to_csv(output_dir / "category_performance.csv", index=False)
 
+    subcategory = (
+        details.groupby("Sub-Category", as_index=False)
+        .agg(Sales=("Amount", "sum"), Profit=("Profit", "sum"), Quantity=("Quantity", "sum"))
+        .sort_values("Sales", ascending=False)
+    )
+    subcategory.to_csv(output_dir / "subcategory_performance.csv", index=False)
+
+    payment_mode = (
+        details.groupby("PaymentMode", as_index=False)
+        .agg(Sales=("Amount", "sum"), Orders=("Order ID", "nunique"), Quantity=("Quantity", "sum"))
+        .sort_values("Sales", ascending=False)
+    )
+    payment_mode.to_csv(output_dir / "payment_mode_performance.csv", index=False)
+
     monthly = (
         merged.assign(Month=merged["Order Date"].dt.to_period("M").astype(str))
         .groupby("Month", as_index=False)
@@ -95,12 +131,11 @@ def save_analysis(orders: pd.DataFrame, details: pd.DataFrame, output_dir: Path)
 
     state = (
         merged.groupby("State", as_index=False)
-        .agg(Sales=("Amount", "sum"), Profit=("Profit", "sum"))
+        .agg(Sales=("Amount", "sum"), Profit=("Profit", "sum"), Orders=("Order ID", "nunique"))
         .sort_values("Sales", ascending=False)
     )
     state.to_csv(output_dir / "state_performance.csv", index=False)
 
-    # Chart 1: category sales
     ax = category.plot(x="Category", y="Sales", kind="bar", legend=False, rot=0)
     ax.set_title("Sales Amount by Category")
     ax.set_xlabel("Category")
@@ -109,7 +144,6 @@ def save_analysis(orders: pd.DataFrame, details: pd.DataFrame, output_dir: Path)
     plt.savefig(output_dir / "sales_by_category.png", dpi=160)
     plt.close()
 
-    # Chart 2: monthly sales
     ax = monthly.plot(x="Month", y="Sales", kind="line", marker="o", legend=False)
     ax.set_title("Monthly Sales Trend")
     ax.set_xlabel("Month")
