@@ -2,7 +2,7 @@
 
 # E-commerce Sales Analysis | Power BI & Python
 
-An end-to-end portfolio project using an e-commerce dataset to explore sales, profit, product categories and geographic performance. The repository includes source CSV files, a Power BI dashboard preview, a data dictionary, a reproducible Python analysis script and automated tests.
+An end-to-end portfolio project using an e-commerce dataset to explore sales, profit, product categories and geographic performance. The repository includes source CSV files, a Power BI dashboard preview, a data dictionary, a reproducible Python analysis script, automated tests and a GitHub Actions workflow.
 
 ## Dashboard Preview
 
@@ -11,9 +11,9 @@ An end-to-end portfolio project using an e-commerce dataset to explore sales, pr
 ## Business Questions
 
 - What are the overall sales, profit and quantity?
-- Which product categories contribute most to sales and profit?
+- Which product categories and sub-categories contribute most to sales and profit?
 - How are sales distributed across states and cities?
-- How do payment modes and sub-categories contribute to performance?
+- How do payment modes contribute to performance?
 - How does sales performance change over time?
 
 ## Dataset
@@ -29,8 +29,6 @@ An end-to-end portfolio project using an e-commerce dataset to explore sales, pr
 - See [DATA_DICTIONARY.md](DATA_DICTIONARY.md) for field definitions and model notes.
 
 ## Verified Dataset Highlights
-
-The following figures are documented from analysis of the supplied CSV files.
 
 | KPI | Result |
 |---|---:|
@@ -53,49 +51,42 @@ The following figures are documented from analysis of the supplied CSV files.
 
 Electronics has the highest sales amount; Clothing has the highest profit in this dataset.
 
-**Unit note:** The source files do not specify a currency. All amounts are therefore shown in dataset units, without a currency symbol.
+**Unit note:** The source files do not specify a currency. All amounts are shown in dataset units, without a currency symbol.
 
 ## Tools and Concepts
 
 - **Power BI:** data modelling, KPI cards, calculated measures, slicers, drill-downs and dashboard design.
 - **Python:** Pandas-based data preparation and exploratory analysis.
 - **Visualization:** Matplotlib charts.
-- **Quality checks:** required-column validation, date parsing, numeric validation, duplicate order-ID detection and unmatched detail-ID checks.
-- **Testing:** automated unit tests and a GitHub Actions workflow.
+- **Quality checks:** required-column and blank-field validation, date parsing, numeric validation, duplicate order-ID detection, positive-quantity validation and unmatched detail-ID checks.
+- **Testing:** automated unit tests and GitHub Actions.
 
 ## Suggested DAX Measures
 
-Create these measures after importing the two CSV files. Adjust table names if your Power BI model uses different names.
-
 ```DAX
 Total Sales = SUM(Details[Amount])
-
 Total Profit = SUM(Details[Profit])
-
 Total Quantity = SUM(Details[Quantity])
-
 Total Orders = DISTINCTCOUNT(Orders[Order ID])
-
 Average Order Value = DIVIDE([Total Sales], [Total Orders], 0)
-
 Profit Margin = DIVIDE([Total Profit], [Total Sales], 0)
 ```
 
 ## Reproduce the Python Analysis
 
-### 1. Install dependencies
+Install dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 2. Run the analysis
+Run the analysis:
 
 ```bash
 python analysis.py --orders Orders.csv --details Details.csv --output-dir outputs
 ```
 
-### 3. Run the tests
+Run automated tests:
 
 ```bash
 python -m unittest discover -s tests -v
@@ -103,29 +94,28 @@ python -m unittest discover -s tests -v
 
 ## Generated Outputs
 
-The Python script creates the following files in the selected output directory:
-
 - `kpi_summary.csv` — headline performance measures.
 - `category_performance.csv` — sales, profit and quantity by category.
+- `subcategory_performance.csv` — sales, profit and quantity by sub-category.
+- `payment_mode_performance.csv` — sales, distinct orders and quantity by payment mode.
 - `monthly_performance.csv` — monthly sales, profit and quantity.
-- `state_performance.csv` — sales and profit by state.
+- `state_performance.csv` — sales, profit and distinct orders by state.
 - `sales_by_category.png` — category sales chart.
 - `monthly_sales_trend.png` — monthly sales trend chart.
 
 ## Repository Structure
 
-- `Orders.csv` — order-level data.
-- `Details.csv` — transaction-detail data.
+- `Orders.csv` and `Details.csv` — source data.
 - `DATA_DICTIONARY.md` — column definitions and relationship notes.
 - `analysis.py` — reproducible Python EDA workflow.
-- `tests/test_analysis.py` — automated validation tests.
+- `tests/test_analysis.py` — automated tests.
 - `requirements.txt` — Python dependencies.
-- `.github/workflows/python-analysis.yml` — automated test and analysis workflow.
+- `.github/workflows/python-analysis.yml` — automated checks.
 - `Ecommerce sales data_page-0001.jpg` — dashboard preview.
 
 ## Power BI File
 
-The repository currently includes a dashboard preview and the source data; an editable `.pbix` file is not included. Add the Power BI file if it is available and appropriate for public sharing.
+The repository currently includes a dashboard preview and source data; an editable `.pbix` file is not included. Add it if it is available and appropriate for public sharing.
 
 ---
-*This project is intended as a portfolio demonstration of business intelligence, SQL-adjacent data modelling, Python analysis and reproducible reporting. No currency is assumed.*
+*This project demonstrates business intelligence, data modelling, Python analysis, validation and reproducible reporting. No currency is assumed.*
