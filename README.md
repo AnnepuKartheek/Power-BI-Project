@@ -121,10 +121,30 @@ python -m unittest discover -s tests -v
 - `Orders.csv` and `Details.csv` — source data.
 - `DATA_DICTIONARY.md` — column definitions and relationship notes.
 - `analysis.py` — reproducible Python EDA workflow.
+- `ml_analysis.py` — explainable regression workflow with a baseline and permutation importance.
 - `tests/test_analysis.py` — automated tests.
 - `requirements.txt` — Python dependencies.
 - `.github/workflows/python-analysis.yml` — automated checks.
 - `Ecommerce sales data_page-0001.jpg` — dashboard preview.
+
+## Explainable Machine Learning Extension
+
+The repository also includes a reproducible regression exercise that estimates transaction-line sales amount from quantity, product grouping, payment mode and order geography.
+
+- `ml_analysis.py` — end-to-end regression workflow.
+- `ml_outputs/model_metrics.csv` — held-out test metrics for a median baseline and random forest.
+- `ml_outputs/permutation_importance.csv` — model-agnostic feature importance on held-out data.
+- `ml_outputs/test_predictions.csv` — actual and predicted values for the test split.
+- `ml_outputs/permutation_importance.png` — feature-importance chart.
+
+Run it with:
+
+```bash
+python -m pip install -r requirements.txt
+python ml_analysis.py --orders Orders.csv --details Details.csv --output-dir ml_outputs
+```
+
+The preprocessing steps are kept inside a scikit-learn pipeline and are fitted only on the training split. The model is compared with a median baseline. Permutation importance describes how much shuffling an input feature reduces held-out model performance; it is not a causal explanation. Since the dataset is small and observational, treat the results as a learning demonstration rather than a production model. The dataset does not specify a currency, so the target is expressed in dataset units.
 
 ## Power BI File
 
