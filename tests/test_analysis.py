@@ -63,6 +63,7 @@ class EcommerceAnalysisTests(unittest.TestCase):
 
     def test_non_numeric_measure_is_rejected(self):
         details = pd.read_csv(self.details_path)
+        details["Amount"] = details["Amount"].astype(str)
         details.loc[0, "Amount"] = "not-a-number"
         details.to_csv(self.details_path, index=False)
         with self.assertRaisesRegex(ValueError, "non-numeric"):
