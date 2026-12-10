@@ -69,13 +69,36 @@ class EcommerceAnalysisTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "non-numeric"):
             load_data(self.orders_path, self.details_path)
 
-    def test_outputs_are_created(self):
+    def test_blank_order_identifier_is_rejected(self):
+        orders = pd.read_csv(self.orders_path)
+        orders.loc[0, "Order ID"] = " "
+        orders.to_csv(self.orders_path, index=False)
+        with self.assertRaisesRegex(ValueError, "missing or blank"):
+            load_data(self.orders_path, self.details_path)
+
+    def test_invalid_date_is_rejected(self):
+        orders = pd.read_csv(self.orders_path)
+        orders.loc[0, "Order Date"] = "not-a-date"
+        orders.to_csv(self.orders_path, index=False)
+        with self.assertRaisesRegex(ValueError, "could not be parsed"):
+            load_data(self.orders_path, self.details_path)
+
+    def test_non_positive_quantity_is_rejected(self):
+        details = pd.read_csv(self.details_path)
+        details.loc[0, "Quantity"] = 0
+        details.to_csv(self.details_path, index=False)
+        with self.assertRaisesRegex(ValueError, "greater than zero"):
+            load_data(self.orders_path, self.details_path)
+
+    def test_outputs_are_created_and_reconciled(self):
         orders, details = load_data(self.orders_path, self.details_path)
         output_dir = self.root / "outputs"
         save_analysis(orders, details, output_dir)
         expected = {
             "kpi_summary.csv",
             "category_performance.csv",
+            "subcategory_performance.csv",
+            "payment_mode_performance.csv",
             "monthly_performance.csv",
             "state_performance.csv",
             "sales_by_category.png",
@@ -87,6 +110,9 @@ class EcommerceAnalysisTests(unittest.TestCase):
         self.assertEqual(kpis["Total profit"], 45)
         self.assertEqual(kpis["Total quantity"], 6)
         self.assertEqual(kpis["Distinct orders"], 2)
+
+        payment = pd.read_csv(output_dir / "payment_mode_performance.csv")
+        self.assertEqual(payment["Sales"].sum(), 300)
 
 
 if __name__ == "__main__":
