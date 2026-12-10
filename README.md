@@ -1,3 +1,5 @@
+[![Python data analysis checks](https://github.com/AnnepuKartheek/Power-BI-Project/actions/workflows/python-analysis.yml/badge.svg)](https://github.com/AnnepuKartheek/Power-BI-Project/actions/workflows/python-analysis.yml)
+
 # E-commerce Sales Analysis | Power BI
 
 ## Project Overview
