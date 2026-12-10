@@ -1,22 +1,22 @@
-[![Python data analysis checks](https://github.com/AnnepuKartheek/Power-BI-Project/actions/workflows/python-analysis.yml/badge.svg)](https://github.com/AnnepuKartheek/Power-BI-Project/actions/workflows/python-analysis.yml)
+[![Python analysis checks](https://github.com/AnnepuKartheek/Power-BI-Project/actions/workflows/python-analysis.yml/badge.svg)](https://github.com/AnnepuKartheek/Power-BI-Project/actions/workflows/python-analysis.yml)
 
-# E-commerce Sales Analysis | Power BI
+# E-commerce Sales Analysis | Power BI & Python
 
-## Project Overview
+An end-to-end portfolio project using an e-commerce dataset to explore sales, profit, product categories and geographic performance. The repository includes source CSV files, a Power BI dashboard preview, a data dictionary, a reproducible Python analysis script and automated tests.
 
-An interactive Power BI project analysing an e-commerce dataset for the 2018 calendar year. The analysis combines order-level information with transaction details to review sales, profit, quantity, product categories, payment methods and geographic distribution.
+## Dashboard Preview
 
-## Business Objective
+![E-commerce sales dashboard preview](Ecommerce%20sales%20data_page-0001.jpg)
 
-Turn raw transaction data into a clear performance view that helps answer:
+## Business Questions
 
 - What are the overall sales, profit and quantity?
 - Which product categories contribute most to sales and profit?
-- How do customers place orders and which payment modes are used?
 - How are sales distributed across states and cities?
-- Which sub-categories contribute to business performance?
+- How do payment modes and sub-categories contribute to performance?
+- How does sales performance change over time?
 
-## Dataset and Data Model
+## Dataset
 
 | File | Rows | Description |
 |---|---:|---|
@@ -24,13 +24,13 @@ Turn raw transaction data into a clear performance view that helps answer:
 | `Details.csv` | 1,500 | Order ID, amount, profit, quantity, category, sub-category and payment mode |
 
 - Reporting period: **1 January 2018 – 31 December 2018**
-- Key: `Order ID`
-- Relationship: `Orders[Order ID]` (one) → `Details[Order ID]` (many)
-- The supplied data has 500 distinct orders and three detail rows per order.
+- Relationship: `Orders[Order ID]` (one) to `Details[Order ID]` (many)
+- The source files contain 500 distinct orders and 1,500 transaction-detail rows.
+- See [DATA_DICTIONARY.md](DATA_DICTIONARY.md) for field definitions and model notes.
 
 ## Verified Dataset Highlights
 
-The following values were calculated directly from the CSV files in this repository.
+The following figures are documented from analysis of the supplied CSV files.
 
 | KPI | Result |
 |---|---:|
@@ -43,8 +43,6 @@ The following values were calculated directly from the CSV files in this reposit
 | States represented | 19 |
 | Cities represented | 25 |
 
-*The source files do not specify a currency, so amounts are presented in dataset units without a currency symbol.*
-
 ### Category Performance
 
 | Category | Sales amount | Profit |
@@ -53,19 +51,21 @@ The following values were calculated directly from the CSV files in this reposit
 | Clothing | 144,323 | 13,325 |
 | Furniture | 127,181 | 10,476 |
 
-Electronics records the highest sales amount, while Clothing records the highest profit in this dataset.
+Electronics has the highest sales amount; Clothing has the highest profit in this dataset.
 
-## Tools and Skills Demonstrated
+**Unit note:** The source files do not specify a currency. All amounts are therefore shown in dataset units, without a currency symbol.
 
-- Microsoft Power BI
-- Data modelling and one-to-many relationships
-- KPI development and DAX fundamentals
-- Interactive filtering and dashboard storytelling
-- Data validation and reconciliation with source CSV files
+## Tools and Concepts
+
+- **Power BI:** data modelling, KPI cards, calculated measures, slicers, drill-downs and dashboard design.
+- **Python:** Pandas-based data preparation and exploratory analysis.
+- **Visualization:** Matplotlib charts.
+- **Quality checks:** required-column validation, date parsing, numeric validation, duplicate order-ID detection and unmatched detail-ID checks.
+- **Testing:** automated unit tests and a GitHub Actions workflow.
 
 ## Suggested DAX Measures
 
-Use the following measures after loading the two CSV files. Adjust table names if your model uses different names.
+Create these measures after importing the two CSV files. Adjust table names if your Power BI model uses different names.
 
 ```DAX
 Total Sales = SUM(Details[Amount])
@@ -81,51 +81,51 @@ Average Order Value = DIVIDE([Total Sales], [Total Orders], 0)
 Profit Margin = DIVIDE([Total Profit], [Total Sales], 0)
 ```
 
-## Reproduction Steps
+## Reproduce the Python Analysis
 
-1. Open Power BI Desktop.
-2. Import `Orders.csv` and `Details.csv`.
-3. Set appropriate data types, especially the order date and numeric columns.
-4. Create the one-to-many relationship using `Order ID`.
-5. Add the measures above.
-6. Build visuals for sales, profit, quantity, category, sub-category, payment mode and geography.
-7. Reconcile the report totals against the verified dataset highlights in this README.
-
-## Repository Contents
-
-- `Orders.csv` — order-level data
-- `Details.csv` — transaction detail data
-- `Ecommerce sales data_page-0001.jpg` — dashboard preview
-- `README.md` — project documentation
-
-## Next Improvements
-
-- Include the editable `.pbix` report if it is available and suitable for public sharing.
-- Add a data dictionary and dashboard screenshots.
-- Document the slicers, visuals and key business takeaways.
-- Add time-based analysis after validating the date hierarchy and measures.
-
----
-*All numerical highlights above are derived from the repository's CSV data. No currency unit is assumed.*
-
-## Python Exploratory Data Analysis
-
-This repository also includes a reproducible Python workflow that validates the source files and creates KPI summaries and charts.
-
-### Run locally
+### 1. Install dependencies
 
 ```bash
 python -m pip install -r requirements.txt
+```
+
+### 2. Run the analysis
+
+```bash
 python analysis.py --orders Orders.csv --details Details.csv --output-dir outputs
 ```
 
-### Generated outputs
+### 3. Run the tests
 
-- `outputs/kpi_summary.csv` — headline performance measures
-- `outputs/category_performance.csv` — sales, profit and quantity by category
-- `outputs/monthly_performance.csv` — monthly sales and profit trend
-- `outputs/state_performance.csv` — state-level performance
-- `outputs/sales_by_category.png` — category sales chart
-- `outputs/monthly_sales_trend.png` — monthly sales chart
+```bash
+python -m unittest discover -s tests -v
+```
 
-The script checks required columns, numeric fields, date parsing, duplicate order IDs and unmatched detail records before producing outputs. Amounts remain in dataset units because no currency is specified.
+## Generated Outputs
+
+The Python script creates the following files in the selected output directory:
+
+- `kpi_summary.csv` — headline performance measures.
+- `category_performance.csv` — sales, profit and quantity by category.
+- `monthly_performance.csv` — monthly sales, profit and quantity.
+- `state_performance.csv` — sales and profit by state.
+- `sales_by_category.png` — category sales chart.
+- `monthly_sales_trend.png` — monthly sales trend chart.
+
+## Repository Structure
+
+- `Orders.csv` — order-level data.
+- `Details.csv` — transaction-detail data.
+- `DATA_DICTIONARY.md` — column definitions and relationship notes.
+- `analysis.py` — reproducible Python EDA workflow.
+- `tests/test_analysis.py` — automated validation tests.
+- `requirements.txt` — Python dependencies.
+- `.github/workflows/python-analysis.yml` — automated test and analysis workflow.
+- `Ecommerce sales data_page-0001.jpg` — dashboard preview.
+
+## Power BI File
+
+The repository currently includes a dashboard preview and the source data; an editable `.pbix` file is not included. Add the Power BI file if it is available and appropriate for public sharing.
+
+---
+*This project is intended as a portfolio demonstration of business intelligence, SQL-adjacent data modelling, Python analysis and reproducible reporting. No currency is assumed.*
