@@ -105,3 +105,25 @@ Profit Margin = DIVIDE([Total Profit], [Total Sales], 0)
 
 ---
 *All numerical highlights above are derived from the repository's CSV data. No currency unit is assumed.*
+
+## Python Exploratory Data Analysis
+
+This repository also includes a reproducible Python workflow that validates the source files and creates KPI summaries and charts.
+
+### Run locally
+
+```bash
+python -m pip install -r requirements.txt
+python analysis.py --orders Orders.csv --details Details.csv --output-dir outputs
+```
+
+### Generated outputs
+
+- `outputs/kpi_summary.csv` — headline performance measures
+- `outputs/category_performance.csv` — sales, profit and quantity by category
+- `outputs/monthly_performance.csv` — monthly sales and profit trend
+- `outputs/state_performance.csv` — state-level performance
+- `outputs/sales_by_category.png` — category sales chart
+- `outputs/monthly_sales_trend.png` — monthly sales chart
+
+The script checks required columns, numeric fields, date parsing, duplicate order IDs and unmatched detail records before producing outputs. Amounts remain in dataset units because no currency is specified.
