@@ -53,6 +53,19 @@ Electronics has the highest sales amount; Clothing has the highest profit in thi
 
 **Unit note:** The source files do not specify a currency. All amounts are shown in dataset units, without a currency symbol.
 
+
+
+## Additional Dataset Observations
+
+The repository's transaction rows also show:
+
+- **COD** has the largest sales amount among payment modes: 155,181 dataset units (about 35.4% of total sales).
+- **Credit Card** records the highest total profit among payment modes: 12,612 dataset units.
+- **Printers** is the highest-sales sub-category at 59,252 dataset units, narrowly ahead of Saree at 59,094.
+- **Maharashtra** has the highest state-level sales amount at 102,498 dataset units.
+
+These are descriptive findings from this dataset, not claims about a wider business or market. Payment-mode order counts can overlap if an order contains more than one payment mode.
+
 ## Tools and Concepts
 
 - **Power BI:** data modelling, KPI cards, calculated measures, slicers, drill-downs and dashboard design.
