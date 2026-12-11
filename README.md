@@ -32,6 +32,8 @@ An end-to-end portfolio project using an e-commerce dataset to explore sales, pr
 
 ## Verified Dataset Highlights
 
+See [VERIFIED_FINDINGS.md](VERIFIED_FINDINGS.md) for the validation summary, category margins, geographic and payment-mode observations, monthly loss periods and interpretation notes.
+
 | KPI | Result |
 |---|---:|
 | Total sales amount | 437,771 |
@@ -131,6 +133,7 @@ The following files are created locally when you run `analysis.py`; they are not
 
 - `Orders.csv` and `Details.csv` — source data.
 - `DATA_DICTIONARY.md` — column definitions and relationship notes.
+- `VERIFIED_FINDINGS.md` — independently reproduced dataset metrics and observations.
 - `analysis.py` — reproducible Python EDA workflow, including customer contribution and profitability metrics.
 - `sql/ecommerce_analysis.sql` — MySQL queries for the same e-commerce business questions and data-quality checks.
 - `ml_analysis.py` — explainable regression workflow with a baseline and permutation importance.
