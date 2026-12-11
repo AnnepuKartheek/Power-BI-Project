@@ -127,7 +127,7 @@ python -m unittest discover -s tests -v
 - `.github/workflows/python-analysis.yml` — automated checks.
 - `Ecommerce sales data_page-0001.jpg` — dashboard preview.
 
-## Explainable Machine Learning Extension
+## Explainable Sales Amount Modeling Extension
 
 The repository also includes a reproducible regression exercise that estimates transaction-line sales amount from quantity, product grouping, payment mode and order geography.
 
