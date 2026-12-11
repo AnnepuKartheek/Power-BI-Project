@@ -15,6 +15,8 @@ An end-to-end portfolio project using an e-commerce dataset to explore sales, pr
 - How are sales distributed across states and cities?
 - How do payment modes contribute to performance?
 - How does sales performance change over time?
+- Which customers contribute most to sales, profit and order volume?
+- How does profit margin vary across product categories and months?
 
 ## Dataset
 
@@ -113,7 +115,8 @@ The following files are created locally when you run `analysis.py`; they are not
 - `category_performance.csv` — sales, profit and quantity by category.
 - `subcategory_performance.csv` — sales, profit and quantity by sub-category.
 - `payment_mode_performance.csv` — sales, distinct orders and quantity by payment mode.
-- `monthly_performance.csv` — monthly sales, profit and quantity.
+- `monthly_performance.csv` — monthly sales, profit, quantity and profit margin.
+- `customer_performance.csv` — customer-level sales, profit, distinct orders, quantity and profit margin.
 - `state_performance.csv` — sales, profit and distinct orders by state.
 - `sales_by_category.png` — category sales chart.
 - `monthly_sales_trend.png` — monthly sales trend chart.
@@ -122,7 +125,7 @@ The following files are created locally when you run `analysis.py`; they are not
 
 - `Orders.csv` and `Details.csv` — source data.
 - `DATA_DICTIONARY.md` — column definitions and relationship notes.
-- `analysis.py` — reproducible Python EDA workflow.
+- `analysis.py` — reproducible Python EDA workflow, including customer contribution and profitability metrics.
 - `ml_analysis.py` — explainable regression workflow with a baseline and permutation importance.
 - `tests/test_analysis.py` — automated tests.
 - `requirements.txt` — Python dependencies.
