@@ -101,6 +101,7 @@ class EcommerceAnalysisTests(unittest.TestCase):
             "payment_mode_performance.csv",
             "monthly_performance.csv",
             "state_performance.csv",
+            "customer_performance.csv",
             "sales_by_category.png",
             "monthly_sales_trend.png",
         }
@@ -113,6 +114,17 @@ class EcommerceAnalysisTests(unittest.TestCase):
 
         payment = pd.read_csv(output_dir / "payment_mode_performance.csv")
         self.assertEqual(payment["Sales"].sum(), 300)
+
+        customers = pd.read_csv(output_dir / "customer_performance.csv")
+        self.assertEqual(customers["Sales"].sum(), 300)
+        self.assertEqual(customers["Orders"].sum(), 2)
+
+        category = pd.read_csv(output_dir / "category_performance.csv")
+        self.assertIn("Profit Margin", category.columns)
+        self.assertAlmostEqual(
+            category.loc[category["Category"] == "Electronics", "Profit Margin"].iloc[0],
+            50 / 250,
+        )
 
 
 if __name__ == "__main__":
