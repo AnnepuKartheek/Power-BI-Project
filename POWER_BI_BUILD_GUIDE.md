@@ -56,6 +56,9 @@ DISTINCTCOUNT(Orders[Order ID])
 Average Order Value =
 DIVIDE([Total Sales], [Total Orders], 0)
 
+Orders in Current Detail Context =
+DISTINCTCOUNT(Details[Order ID])
+
 Profit Margin =
 DIVIDE([Total Profit], [Total Sales], 0)
 
@@ -80,7 +83,7 @@ DIVIDE(
 )
 ```
 
-Format `Total Sales`, `Total Profit`, `Average Order Value` and `Sales per Unit` as decimal numbers with two decimals (not currency, unless the currency is independently confirmed). Format `Profit Margin` and `Sales Share` as percentages with two decimals. Format counts as whole numbers.
+Use `Total Orders` for the overall order KPI. Use `Orders in Current Detail Context` in visuals that should respond to fact-table slicers such as PaymentMode or Category; a single-direction relationship does not propagate those filters back to the Orders table. Format `Total Sales`, `Total Profit`, `Average Order Value` and `Sales per Unit` as decimal numbers with two decimals (not currency, unless the currency is independently confirmed). Format `Profit Margin` and `Sales Share` as percentages with two decimals. Format counts as whole numbers.
 
 ## 4. Recommended report pages
 
@@ -101,7 +104,7 @@ Format `Total Sales`, `Total Profit`, `Average Order Value` and `Sales per Unit`
 
 ### Page 3 — Customer & Geography
 
-- Table: CustomerName, State, City, Total Orders, Total Sales and Total Profit.
+- Table: CustomerName, State, City, Orders in Current Detail Context, Total Sales and Total Profit.
 - Bar chart: Top 10 customers by Total Sales (apply a Top N visual filter).
 - Map or bar chart: Sales by State; prefer a bar chart if geographic matching is unreliable.
 - Slicers: State and City.
