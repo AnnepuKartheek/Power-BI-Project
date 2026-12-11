@@ -76,6 +76,12 @@ These are descriptive findings from this dataset, not claims about a wider busin
 - **Quality checks:** required-column and blank-field validation, date parsing, numeric validation, duplicate order-ID detection, positive-quantity validation and unmatched detail-ID checks.
 - **Testing:** automated unit tests and GitHub Actions.
 
+## SQL Analysis Extension
+
+The `sql/ecommerce_analysis.sql` script provides a MySQL 8.0+ version of the same business analysis, including executive KPIs, category and sub-category performance, monthly trends, state/city comparisons, payment-mode analysis, customer ranking and data-quality checks.
+
+Before running the script, create the `orders` and `order_details` tables using the schema and source-column mapping documented at the top of the SQL file. Import the CSV dates as `DATE` values, parsing the source format `DD-MM-YYYY`. The SQL has been added as a reproducible analysis asset; query execution against a MySQL server is still required to validate the results in that environment.
+
 ## Suggested DAX Measures
 
 ```DAX
@@ -126,6 +132,7 @@ The following files are created locally when you run `analysis.py`; they are not
 - `Orders.csv` and `Details.csv` — source data.
 - `DATA_DICTIONARY.md` — column definitions and relationship notes.
 - `analysis.py` — reproducible Python EDA workflow, including customer contribution and profitability metrics.
+- `sql/ecommerce_analysis.sql` — MySQL queries for the same e-commerce business questions and data-quality checks.
 - `ml_analysis.py` — explainable regression workflow with a baseline and permutation importance.
 - `tests/test_analysis.py` — automated tests.
 - `requirements.txt` — Python dependencies.
