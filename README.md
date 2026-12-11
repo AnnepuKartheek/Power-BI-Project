@@ -162,9 +162,13 @@ python ml_analysis.py --orders Orders.csv --details Details.csv --output-dir ml_
 
 The preprocessing steps are kept inside a scikit-learn pipeline and are fitted only on the training split. The model is compared with a median baseline. Permutation importance describes how much shuffling an input feature reduces held-out model performance; it is not a causal explanation. Since the dataset is small and observational, treat the results as a learning demonstration rather than a production model. The dataset does not specify a currency, so the target is expressed in dataset units.
 
-## Power BI File
+## Editable Power BI Project
 
-The repository currently includes a dashboard preview and source data; an editable `.pbix` file is not included. Add it if it is available and appropriate for public sharing.
+An editable Power BI Project (PBIP) source package has been prepared separately with three report pages (Executive Overview, Product Performance, and Customer & Geography), a semantic model, and reusable DAX measures. It is not currently committed to this repository, and it is not a verified `.pbix` export.
+
+To use the prepared project, extract the supplied `Ecommerce_Sales_Analysis_PBIP.zip` package and open `Ecommerce_Sales_Analysis.pbip` in Power BI Desktop. When prompted to connect to the public raw GitHub CSV sources, choose **Anonymous** authentication and refresh the data. Review the report in Power BI Desktop and reconcile the headline KPIs against [VERIFIED_FINDINGS.md](VERIFIED_FINDINGS.md) before publishing or sharing.
+
+The PBIP package is available as a separate download in the project conversation. A `.pbix` file should only be added here after it has been opened, refreshed, visually checked, and confirmed safe for public sharing.
 
 ---
 *This project demonstrates business intelligence, data modelling, Python analysis, validation and reproducible reporting. No currency is assumed.*
