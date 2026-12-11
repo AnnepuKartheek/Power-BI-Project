@@ -75,7 +75,7 @@ class ExplainableMLTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             orders_path, details_path = self._write_inputs(root)
-            details = pd.read_csv(details_path)
+            details = pd.read_csv(details_path, dtype={"Amount": "string"})
             details.loc[0, "Amount"] = "not-a-number"
             details.to_csv(details_path, index=False)
 
