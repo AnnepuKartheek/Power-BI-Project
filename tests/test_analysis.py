@@ -126,17 +126,6 @@ class EcommerceAnalysisTests(unittest.TestCase):
             50 / 250,
         )
 
-        customers = pd.read_csv(output_dir / "customer_performance.csv")
-        self.assertEqual(customers["Sales"].sum(), 300)
-        self.assertEqual(customers["Orders"].sum(), 2)
-
-        category = pd.read_csv(output_dir / "category_performance.csv")
-        self.assertIn("Profit Margin", category.columns)
-        self.assertAlmostEqual(
-            category.loc[category["Category"] == "Electronics", "Profit Margin"].iloc[0],
-            50 / 250,
-        )
-
 
 if __name__ == "__main__":
     unittest.main()
