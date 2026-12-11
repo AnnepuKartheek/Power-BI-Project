@@ -107,6 +107,8 @@ python -m unittest discover -s tests -v
 
 ## Generated Outputs
 
+The following files are created locally when you run `analysis.py`; they are not committed to the repository. The `outputs/` directory is ignored by Git to keep generated artifacts separate from source files.
+
 - `kpi_summary.csv` — headline performance measures.
 - `category_performance.csv` — sales, profit and quantity by category.
 - `subcategory_performance.csv` — sales, profit and quantity by sub-category.
@@ -129,7 +131,7 @@ python -m unittest discover -s tests -v
 
 ## Explainable Sales Amount Modeling Extension
 
-The repository also includes a reproducible regression exercise that estimates transaction-line sales amount from quantity, product grouping, payment mode and order geography.
+The repository also includes a reproducible regression exercise that estimates transaction-line sales amount from quantity, product grouping, payment mode and order geography. Its output files are generated locally when you run the script; `ml_outputs/` is ignored by Git and is not included in the repository by default.
 
 - `ml_analysis.py` — end-to-end regression workflow.
 - `ml_outputs/model_metrics.csv` — held-out test metrics for a median baseline and random forest.
