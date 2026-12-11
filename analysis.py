@@ -105,6 +105,9 @@ def save_analysis(orders: pd.DataFrame, details: pd.DataFrame, output_dir: Path)
         .agg(Sales=("Amount", "sum"), Profit=("Profit", "sum"), Quantity=("Quantity", "sum"))
         .sort_values("Sales", ascending=False)
     )
+    category["Profit Margin"] = np.where(
+        category["Sales"] != 0, category["Profit"] / category["Sales"], 0
+    )
     category.to_csv(output_dir / "category_performance.csv", index=False)
 
     subcategory = (
@@ -127,7 +130,25 @@ def save_analysis(orders: pd.DataFrame, details: pd.DataFrame, output_dir: Path)
         .agg(Sales=("Amount", "sum"), Profit=("Profit", "sum"), Quantity=("Quantity", "sum"))
         .sort_values("Month")
     )
+    monthly["Profit Margin"] = np.where(
+        monthly["Sales"] != 0, monthly["Profit"] / monthly["Sales"], 0
+    )
     monthly.to_csv(output_dir / "monthly_performance.csv", index=False)
+
+    customer = (
+        merged.groupby("CustomerName", as_index=False)
+        .agg(
+            Sales=("Amount", "sum"),
+            Profit=("Profit", "sum"),
+            Orders=("Order ID", "nunique"),
+            Quantity=("Quantity", "sum"),
+        )
+        .sort_values(["Sales", "CustomerName"], ascending=[False, True])
+    )
+    customer["Profit Margin"] = np.where(
+        customer["Sales"] != 0, customer["Profit"] / customer["Sales"], 0
+    )
+    customer.to_csv(output_dir / "customer_performance.csv", index=False)
 
     state = (
         merged.groupby("State", as_index=False)
