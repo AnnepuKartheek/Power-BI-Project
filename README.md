@@ -112,7 +112,7 @@ python -m unittest discover -s tests -v
 The following files are created locally when you run `analysis.py`; they are not committed to the repository. The `outputs/` directory is ignored by Git to keep generated artifacts separate from source files.
 
 - `kpi_summary.csv` — headline performance measures.
-- `category_performance.csv` — sales, profit and quantity by category.
+- `category_performance.csv` — sales, profit, quantity and profit margin by category.
 - `subcategory_performance.csv` — sales, profit and quantity by sub-category.
 - `payment_mode_performance.csv` — sales, distinct orders and quantity by payment mode.
 - `monthly_performance.csv` — monthly sales, profit, quantity and profit margin.
