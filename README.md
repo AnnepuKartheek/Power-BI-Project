@@ -162,6 +162,12 @@ python ml_analysis.py --orders Orders.csv --details Details.csv --output-dir ml_
 
 The preprocessing steps are kept inside a scikit-learn pipeline and are fitted only on the training split. The model is compared with a median baseline. Permutation importance describes how much shuffling an input feature reduces held-out model performance; it is not a causal explanation. Since the dataset is small and observational, treat the results as a learning demonstration rather than a production model. The dataset does not specify a currency, so the target is expressed in dataset units.
 
+## Latest Dashboard Update
+
+The locally prepared portfolio copy of the original report is named `Ecommerce_Sales_Dashboard_Portfolio_v2.pbix`. Its report layout was adjusted to use a business-focused dashboard title and clearer visual titles, and the misleading AOV card was replaced with a distinct-order-count card. The embedded data model was retained.
+
+**Validation status:** the PBIX package structure was checked, but the modified report has not yet been opened and visually validated in Power BI Desktop. The corrected Average Order Value measure has not yet been added to the embedded model. Treat this as a work-in-progress dashboard version until those checks are completed.
+
 ## Editable Power BI Project
 
 An editable Power BI Project (PBIP) source package has been prepared separately with three report pages (Executive Overview, Product Performance, and Customer & Geography), a semantic model, and reusable DAX measures. It is not currently committed to this repository, and it is not a verified `.pbix` export.
